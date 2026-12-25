@@ -50,6 +50,7 @@ export const MonacoInput: React.FC<MonacoInputProps> & {
   const realLanguage = useRef<string>('')
   const unmountedRef = useRef(false)
   const changedRef = useRef(false)
+  const pendingRef = useRef(false)
   const uidRef = useRef(uid())
   const prefix = usePrefix('monaco-input')
   const input = props.value || props.defaultValue
@@ -147,81 +148,101 @@ export const MonacoInput: React.FC<MonacoInputProps> & {
     editor.onDidChangeModelContent(() => {
       onChangeHandler(editor.getValue())
     })
+    editor.onDidBlurEditorText(flush)
+  }
+
+  const commit = () => {
+    pendingRef.current = false
+    onChange?.(valueRef.current)
   }
 
   const submit = () => {
     clearTimeout(submitRef.current)
-    submitRef.current = setTimeout(() => {
-      onChange?.(valueRef.current)
-    }, 1000)
+    submitRef.current = setTimeout(commit, 1000)
+  }
+
+  // Changes are committed with a delay, so whatever takes the focus from the editor (an OK
+  // or Save button, another tab) would read a stale value. Commit them right away instead.
+  const flush = () => {
+    if (!pendingRef.current || !editorRef.current.getModel()) return
+    clearTimeout(validateRef.current)
+    clearTimeout(submitRef.current)
+    if (realLanguage.current !== 'typescript' || checkSyntax()) {
+      commit()
+    }
+  }
+
+  const checkSyntax = () => {
+    try {
+      if (valueRef.current) {
+        if (isFileLanguage()) {
+          parse(valueRef.current, {
+            sourceType: 'module',
+            plugins: ['typescript', 'jsx'],
+          })
+        } else if (isExpLanguage()) {
+          parseExpression(valueRef.current, {
+            plugins: ['typescript', 'jsx'],
+          })
+        }
+      }
+      monacoRef.current.editor.setModelMarkers(
+        editorRef.current.getModel(),
+        computedLanguage.current,
+        []
+      )
+      declarationRef.current = editorRef.current.deltaDecorations(
+        declarationRef.current,
+        [
+          {
+            range: new monacoRef.current.Range(1, 1, 1, 1),
+            options: {},
+          },
+        ]
+      )
+      return true
+    } catch (e) {
+      declarationRef.current = editorRef.current.deltaDecorations(
+        declarationRef.current,
+        [
+          {
+            range: new monacoRef.current.Range(
+              e.loc.line,
+              e.loc.column,
+              e.loc.line,
+              e.loc.column
+            ),
+            options: {
+              isWholeLine: true,
+              glyphMarginClassName: 'monaco-error-highline',
+            },
+          },
+        ]
+      )
+      monacoRef.current.editor.setModelMarkers(
+        editorRef.current.getModel(),
+        computedLanguage.current,
+        [
+          {
+            code: '1003',
+            severity: 8,
+            startLineNumber: e.loc.line,
+            startColumn: e.loc.column,
+            endLineNumber: e.loc.line,
+            endColumn: e.loc.column,
+            message: e.message,
+          },
+        ]
+      )
+      return false
+    }
   }
 
   const validate = () => {
     if (realLanguage.current === 'typescript') {
       clearTimeout(validateRef.current)
       validateRef.current = setTimeout(() => {
-        try {
-          if (valueRef.current) {
-            if (isFileLanguage()) {
-              parse(valueRef.current, {
-                sourceType: 'module',
-                plugins: ['typescript', 'jsx'],
-              })
-            } else if (isExpLanguage()) {
-              parseExpression(valueRef.current, {
-                plugins: ['typescript', 'jsx'],
-              })
-            }
-          }
-          monacoRef.current.editor.setModelMarkers(
-            editorRef.current.getModel(),
-            computedLanguage.current,
-            []
-          )
-          declarationRef.current = editorRef.current.deltaDecorations(
-            declarationRef.current,
-            [
-              {
-                range: new monacoRef.current.Range(1, 1, 1, 1),
-                options: {},
-              },
-            ]
-          )
-          submit()
-        } catch (e) {
-          declarationRef.current = editorRef.current.deltaDecorations(
-            declarationRef.current,
-            [
-              {
-                range: new monacoRef.current.Range(
-                  e.loc.line,
-                  e.loc.column,
-                  e.loc.line,
-                  e.loc.column
-                ),
-                options: {
-                  isWholeLine: true,
-                  glyphMarginClassName: 'monaco-error-highline',
-                },
-              },
-            ]
-          )
-          monacoRef.current.editor.setModelMarkers(
-            editorRef.current.getModel(),
-            computedLanguage.current,
-            [
-              {
-                code: '1003',
-                severity: 8,
-                startLineNumber: e.loc.line,
-                startColumn: e.loc.column,
-                endLineNumber: e.loc.line,
-                endColumn: e.loc.column,
-                message: e.message,
-              },
-            ]
-          )
-        }
+        if (checkSyntax()) submit()
       }, 240)
     } else {
       submit()
@@ -239,6 +260,7 @@ export const MonacoInput: React.FC<MonacoInputProps> & {
 
   const onChangeHandler = (value: string) => {
     changedRef.current = true
+    pendingRef.current = true
     valueRef.current = value
     validate()
   }
