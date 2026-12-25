@@ -24,27 +24,32 @@
     "@kdesignable/core": "1.0.3",
     "@kdesignable/react": "1.0.3",
     "@kdesignable/shared": "1.0.3",
+    "@monaco-editor/loader": "^1.5.0",
     "@monaco-editor/react": "^4.7.0",
-    "monaco-editor": "^0.55.1",
-    "prettier": "^2.3.2",
-    "react-tiny-popover": "^8.1.6"
+    "classnames": "^2.3.1",
+    "monaco-editor": "^0.58.0",
+    "prettier": "^2.3.2"
   },
   "devDependencies": {
+    "@formily/core": "^2.3.7",
     "@formily/react": "^2.3.7",
     "@formily/reactive": "^2.3.7",
     "@formily/reactive-react": "^2.3.7",
     "@formily/shared": "^2.3.7",
-    "@potop/formily-antd-v6": "2.0.1",
+    "@potop/formily-antd-v6": "2.0.3",
     "@types/prettier": "^2.4.4",
-    "antd": "^6.0.0"
+    "antd": "^6.7.5"
   },
   "peerDependencies": {
+    "@formily/core": "^2.3.7",
     "@formily/react": "^2.3.7",
     "@formily/reactive": "^2.3.7",
     "@formily/reactive-react": "^2.3.7",
     "@formily/shared": "^2.3.7",
     "@potop/formily-antd-v6": "^2.0.1",
-    "antd": "^6.0.0"
+    "antd": "^6.0.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
   },
   "engines": {
     "node": ">=22.0.0",

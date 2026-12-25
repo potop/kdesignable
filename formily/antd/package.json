@@ -24,15 +24,20 @@
     "@kdesignable/core": "1.0.3",
     "@kdesignable/formily-setters": "1.0.3",
     "@kdesignable/formily-transformer": "1.0.3",
-    "@kdesignable/react": "1.0.3"
+    "@kdesignable/react": "1.0.3",
+    "@kdesignable/shared": "1.0.3",
+    "classnames": "^2.3.1"
   },
   "devDependencies": {
+    "@formily/core": "^2.3.7",
+    "@formily/json-schema": "^2.3.7",
     "@formily/react": "^2.3.7",
     "@formily/reactive": "^2.3.7",
+    "@formily/reactive-react": "^2.3.7",
     "@formily/shared": "^2.3.7",
     "@kdesignable/react-settings-form": "1.0.3",
     "@monaco-editor/react": "^4.7.0",
-    "@potop/formily-antd-v6": "2.0.1",
+    "@potop/formily-antd-v6": "2.0.3",
     "autoprefixer": "^9.0",
     "file-loader": "^5.0.2",
     "fs-extra": "^8.1.0",
@@ -48,8 +53,11 @@
     "webpack-dev-server": "5.2.3"
   },
   "peerDependencies": {
+    "@formily/core": "^2.3.7",
+    "@formily/json-schema": "^2.3.7",
     "@formily/react": "^2.3.7",
     "@formily/reactive": "^2.3.7",
+    "@formily/reactive-react": "^2.3.7",
     "@formily/shared": "^2.3.7",
     "@potop/formily-antd-v6": "^2.0.1",
     "@types/react": ">=18.0.0",

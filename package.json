@@ -58,16 +58,16 @@
     }
   },
   "resolutions": {
-    "@rc-component/util": "^1.9.0",
-    "@types/react": "19.2.4",
-    "@types/react-dom": "19.2.3",
-    "dompurify": "^3.4.0",
+    "@rc-component/util": "^1.14.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "dompurify": "^3.5.2",
     "sass": "^1.89.2",
     "sass-loader": "^16.0.5",
     "yargs": "^16.x"
   },
   "dependencies": {
-    "@ant-design/icons": "^6.1.0"
+    "@ant-design/icons": "^6.3.4"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^17.0.0",
@@ -78,11 +78,11 @@
     "@types/hoist-non-react-statics": "^3.3.1",
     "@types/jest": "^24.0.18",
     "@types/node": "^12.6.8",
-    "@types/react": "19.2.4",
-    "@types/react-dom": "19.2.3",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "@typescript-eslint/eslint-plugin": "^5.54.0",
     "@typescript-eslint/parser": "^5.54.0",
-    "antd": "6.4.3",
+    "antd": "6.7.5",
     "chalk": "^2.4.2",
     "chokidar": "^2.1.2",
     "concurrently": "^4.1.0",
@@ -133,10 +133,10 @@
     "pretty-format": "^24.0.0",
     "pretty-quick": "^3.1.0",
     "raw-loader": "^4.0.0",
-    "react": "19.2.7",
-    "react-dom": "19.2.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-mde": "^12.0.8",
-    "react-test-renderer": "19.2.7",
+    "react-test-renderer": "19.3.1",
     "rimraf": "^3.0.0",
     "rollup": "^2.37.1",
     "rollup-plugin-external-globals": "^0.6.1",

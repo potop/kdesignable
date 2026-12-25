@@ -21,20 +21,28 @@
     "start": "webpack-dev-server --config playground/webpack.dev.ts"
   },
   "dependencies": {
+    "@ant-design/icons": "^6.3.4",
     "@kdesignable/core": "1.0.3",
     "@kdesignable/formily-transformer": "1.0.3",
     "@kdesignable/react": "1.0.3",
-    "@kdesignable/react-settings-form": "1.0.3"
+    "@kdesignable/react-settings-form": "1.0.3",
+    "@kdesignable/shared": "1.0.3",
+    "classnames": "^2.3.1"
   },
   "devDependencies": {
     "@formily/core": "^2.3.7",
     "@formily/react": "^2.3.7",
+    "@formily/reactive": "^2.3.7",
+    "@formily/reactive-react": "^2.3.7",
     "@formily/shared": "^2.3.7",
-    "@potop/formily-antd-v6": "2.0.1",
-    "antd": "^6.0.0"
+    "@potop/formily-antd-v6": "2.0.3",
+    "antd": "^6.7.5"
   },
   "peerDependencies": {
+    "@formily/core": "^2.3.7",
     "@formily/react": "^2.3.7",
+    "@formily/reactive": "^2.3.7",
+    "@formily/reactive-react": "^2.3.7",
     "@formily/shared": "^2.3.7",
     "@potop/formily-antd-v6": "^2.0.1",
     "@types/react": ">=18.0.0",
