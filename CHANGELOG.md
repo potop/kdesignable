@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.3(2026-08-11)
+
+### :beetle: Bug Fixes
+
+1. [fix(react-settings-form): load prettier from the package instead of a CDN](https://github.com/potop/kdesignable/commit/a5e15fa) :point_right: ( [Alexander Simbirtsev](https://github.com/Alexander Simbirtsev) )
+
 ## v1.0.2(2026-08-10)
 
 ### :tada: Enhancements
