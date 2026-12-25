@@ -1,38 +1,15 @@
-import {
-  MonacoInput,
-  getNpmCDNRegistry,
-  getTypeScriptApi,
-} from '@kdesignable/react-settings-form'
-
-export interface IDependency {
-  name: string
-  path: string
-}
-
-const loadDependencies = async (deps: IDependency[]) => {
-  return Promise.all(
-    deps.map(async ({ name, path }) => ({
-      name,
-      path,
-      library: await fetch(`${getNpmCDNRegistry()}/${name}/${path}`).then(
-        (res) => res.text()
-      ),
-    }))
-  )
-}
+import { MonacoInput, getTypeScriptApi } from '@kdesignable/react-settings-form'
 
 export const initDeclaration = async () => {
   return MonacoInput.loader.init().then(async (monaco) => {
     const typescript = getTypeScriptApi(monaco)
-    const deps = await loadDependencies([
-      { name: '@formily/core', path: 'dist/formily.core.all.d.ts' },
-    ])
-    deps?.forEach(({ name, library }) => {
-      typescript.typescriptDefaults.addExtraLib(
-        `declare module '${name}'{ ${library} }`,
-        `file:///node_modules/${name}/index.d.ts`
-      )
-    })
+    // Bundled, not fetched from a CDN: a `connect-src 'self'` CSP blocks that request.
+    // Lazy, so the consumer's bundler code-splits it out of the designer's own chunk.
+    const { formilyCoreTypings } = await import('./formilyCoreTypings')
+    typescript.typescriptDefaults.addExtraLib(
+      `declare module '@formily/core'{ ${formilyCoreTypings} }`,
+      `file:///node_modules/@formily/core/index.d.ts`
+    )
     typescript.typescriptDefaults.addExtraLib(
       `
     import { Form, Field } from '@formily/core'

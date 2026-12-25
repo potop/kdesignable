@@ -14,9 +14,10 @@
   "module": "esm",
   "types": "esm/index.d.ts",
   "scripts": {
-    "build": "rimraf -rf lib esm dist && npm run build:cjs && npm run build:esm && ts-node copy",
+    "build": "rimraf -rf lib esm dist && npm run build:typings && npm run build:cjs && npm run build:esm && ts-node copy",
     "build:cjs": "tsc --project tsconfig.build.json",
-    "build:esm": "tsc --project tsconfig.build.json --module es2015 --outDir esm",
+    "build:esm": "tsc --project tsconfig.build.json --module es2020 --outDir esm",
+    "build:typings": "ts-node generate-typings",
     "start": "webpack-dev-server --config playground/webpack.dev.ts"
   },
   "dependencies": {
@@ -26,6 +27,7 @@
     "@kdesignable/react-settings-form": "1.0.3"
   },
   "devDependencies": {
+    "@formily/core": "^2.3.7",
     "@formily/react": "^2.3.7",
     "@formily/shared": "^2.3.7",
     "@potop/formily-antd-v6": "2.0.1",

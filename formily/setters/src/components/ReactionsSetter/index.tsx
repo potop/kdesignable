@@ -16,6 +16,7 @@ import {
 import { Button, Card, Modal, Tag, Tooltip } from 'antd'
 import React, { useEffect, useMemo, useState } from 'react'
 import { initDeclaration } from './declarations'
+import { fromEditableReaction, toEditableReaction } from './dependencies'
 import { FieldPropertySetter } from './FieldPropertySetter'
 import { FulfillRunHelper } from './helpers'
 import { PathSelector } from './PathSelector'
@@ -142,7 +143,7 @@ export const ReactionsSetter: React.FC<IReactionsSetterProps> = (props) => {
   const prefix = usePrefix('reactions-setter')
   const form = useMemo(() => {
     return createForm({
-      values: clone(props.value),
+      values: clone(toEditableReaction(props.value)),
     })
   }, [modalVisible, props.value])
   const formCollapse = useMemo(
@@ -155,9 +156,14 @@ export const ReactionsSetter: React.FC<IReactionsSetterProps> = (props) => {
     if (modalVisible) {
       requestIdle(
         () => {
-          initDeclaration().then(() => {
-            setInnerVisible(true)
-          })
+          // The typings only drive autocomplete, so the editor opens without them too.
+          initDeclaration()
+            .catch((error) => {
+              console.error('Failed to load the reactions typings', error)
+            })
+            .then(() => {
+              setInnerVisible(true)
+            })
         },
         {
           timeout: 400,
@@ -190,7 +196,7 @@ export const ReactionsSetter: React.FC<IReactionsSetterProps> = (props) => {
         destroyOnHidden
         onOk={() => {
           form.submit((values) => {
-            props.onChange?.(values)
+            props.onChange?.(fromEditableReaction(values))
           })
           closeModal()
         }}
@@ -273,7 +279,8 @@ export const ReactionsSetter: React.FC<IReactionsSetterProps> = (props) => {
                             name="name"
                             x-decorator="FormItem"
                             x-validator={{
-                              pattern: /^[$_a-zA-Z]+[$_a-zA-Z0-9]*$/,
+                              pattern:
+                                /^(0|[1-9]\d*|[$_a-zA-Z][$_a-zA-Z0-9]*)$/,
                               message: GlobalRegistry.getDesignerMessage(
                                 'SettingComponents.ReactionsSetter.variableNameValidateMessage'
                               ),
